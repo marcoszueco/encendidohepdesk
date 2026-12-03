@@ -1,6 +1,6 @@
 {
   "name": "encendido-luces-helpdesk",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "private": true,
   "description": "Página web del encendido de luces de Navidad de Helpdesk · esPublico",
   "scripts": {

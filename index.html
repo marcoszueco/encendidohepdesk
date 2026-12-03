@@ -29,6 +29,7 @@
   <body>
     <div class="scene">
       <div class="background" aria-hidden="true"></div>
+      <div class="background-photo" aria-hidden="true"></div>
       <div class="overlay" aria-hidden="true"></div>
       <div class="snow" id="snow" aria-hidden="true"></div>
       <div class="garland" id="garland" aria-hidden="true"></div>
@@ -46,15 +47,36 @@
           <span></span>
         </div>
 
-        <button
-          class="lights-toggle"
-          id="lights-toggle"
-          type="button"
-          aria-pressed="true"
+        <div
+          class="countdown"
+          id="countdown"
+          role="timer"
+          aria-label="Cuenta atrás para el encendido de luces del viernes 4 de diciembre a las 10:00"
         >
-          <span class="lights-toggle__dot" aria-hidden="true"></span>
-          <span class="lights-toggle__text">Luces encendidas</span>
-        </button>
+          <div class="countdown__unit">
+            <span class="countdown__value" id="countdown-days">00</span>
+            <span class="countdown__label">Días</span>
+          </div>
+          <span class="countdown__sep" aria-hidden="true">:</span>
+          <div class="countdown__unit">
+            <span class="countdown__value" id="countdown-hours">00</span>
+            <span class="countdown__label">Horas</span>
+          </div>
+          <span class="countdown__sep" aria-hidden="true">:</span>
+          <div class="countdown__unit">
+            <span class="countdown__value" id="countdown-minutes">00</span>
+            <span class="countdown__label">Minutos</span>
+          </div>
+          <span class="countdown__sep" aria-hidden="true">:</span>
+          <div class="countdown__unit">
+            <span class="countdown__value" id="countdown-seconds">00</span>
+            <span class="countdown__label">Segundos</span>
+          </div>
+        </div>
+
+        <p class="hero__date">
+          <time datetime="2026-12-04T10:00:00+01:00">VIERNES 04 DE DICIEMBRE, 10:00H.</time>
+        </p>
       </main>
 
       <footer class="footer">

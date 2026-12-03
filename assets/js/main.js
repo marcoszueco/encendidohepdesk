@@ -1,6 +1,6 @@
 /* ==========================================================================
    Encendido de luces en Helpdesk · esPublico
-   Guirnalda generada dinámicamente + nieve + interruptor de luces
+   Guirnalda generada dinámicamente + nieve + cuenta atrás
    ========================================================================== */
 
 (() => {
@@ -8,8 +8,14 @@
 
   const garland = document.getElementById("garland");
   const snowContainer = document.getElementById("snow");
-  const toggle = document.getElementById("lights-toggle");
-  const toggleLabel = toggle ? toggle.querySelector(".lights-toggle__text") : null;
+  const countdown = document.getElementById("countdown");
+  const countdownFields = {
+    days: document.getElementById("countdown-days"),
+    hours: document.getElementById("countdown-hours"),
+    minutes: document.getElementById("countdown-minutes"),
+    seconds: document.getElementById("countdown-seconds"),
+  };
+  const eventDate = new Date("2026-12-04T10:00:00+01:00");
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   const BULB_COLORS = [
@@ -147,26 +153,34 @@
     });
   }
 
-  function setLights(on) {
-    document.body.classList.toggle("lights-off", !on);
-
-    if (toggle) {
-      toggle.setAttribute("aria-pressed", String(on));
-    }
-
-    if (toggleLabel) {
-      toggleLabel.textContent = on ? "Luces encendidas" : "Luces apagadas";
-    }
+  function pad(value) {
+    return String(value).padStart(2, "0");
   }
 
-  if (toggle) {
-    toggle.addEventListener("click", () => {
-      const areOff = document.body.classList.contains("lights-off");
-      setLights(areOff);
-    });
+  /**
+   * Cuenta atrás hasta el encendido: viernes 4 de diciembre a las 10:00 (CET).
+   */
+  function updateCountdown() {
+    if (!countdown || !countdownFields.days) return;
 
-    setLights(true);
+    const remainingMs = Math.max(0, eventDate.getTime() - Date.now());
+    const totalSeconds = Math.floor(remainingMs / 1000);
+
+    const days = Math.floor(totalSeconds / 86400);
+    const hours = Math.floor((totalSeconds % 86400) / 3600);
+    const minutes = Math.floor((totalSeconds % 3600) / 60);
+    const seconds = totalSeconds % 60;
+
+    countdownFields.days.textContent = pad(days);
+    countdownFields.hours.textContent = pad(hours);
+    countdownFields.minutes.textContent = pad(minutes);
+    countdownFields.seconds.textContent = pad(seconds);
+    countdown.classList.toggle("is-finished", remainingMs === 0);
   }
+
+  updateCountdown();
+  window.setInterval(updateCountdown, 1000);
+  document.addEventListener("visibilitychange", updateCountdown);
 
   buildGarland();
   buildSnow();

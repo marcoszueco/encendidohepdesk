@@ -4,11 +4,11 @@ Página web del encendido de luces de Navidad del departamento de Helpdesk de es
 
 Incluye:
 
-- Fondo fotográfico difuminado (blur) con degradados de respaldo.
-- Guirnalda de bombillas de colores parpadeantes, generada de forma responsive.
+- Foto central con un difuminado suave y laterales rellenos con una copia ambiental desenfocada.
+- Guirnalda de bombillas de colores parpadeantes, generada de forma responsive y siempre encendida.
 - Nieve suave y ambiental.
 - Título y subtítulo con tipografías **Cinzel** y **Cormorant Garamond**.
-- Interruptor para encender/apagar las luces.
+- Cuenta atrás grande para el encendido: **viernes 4 de diciembre a las 10:00**.
 - Diseño adaptable a móvil, tablet y escritorio.
 - Respeto por la preferencia `prefers-reduced-motion`.
 
@@ -28,6 +28,7 @@ Incluye:
 ├── public/
 │   └── fondo.jpg          ← tu foto de fondo (añádela con este nombre)
 ├── package.json
+├── vercel.json
 ├── .gitignore
 └── README.md
 ```
@@ -40,9 +41,9 @@ Guarda la foto como:
 public/fondo.jpg
 ```
 
-La web la usará automáticamente, aplicándole el difuminado, el oscurecido y el efecto de movimiento lento. Mientras no exista, se muestra un fondo abstracto de respaldo con la misma estética.
+La web la usará automáticamente: la foto se muestra centrada y a tamaño contenido, con un difuminado suave y los laterales rellenos por una copia ambiental muy desenfocada. Mientras no exista, se muestra un fondo abstracto de respaldo con la misma estética.
 
-> Consejo: usa una foto horizontal, idealmente de al menos 1920 px de ancho y con la zona central relativamente despejada para que el texto se lea bien.
+> Consejo: la foto puede ser vertical u horizontal. Funciona mejor si la zona central está relativamente despejada para que el título y el contador se lean bien.
 
 ## Ver la web en local
 
@@ -76,7 +77,9 @@ Cada `git push` a la rama `main` volverá a desplegar la web automáticamente.
 - **Colores de las bombillas:** en `assets/js/main.js`, array `BULB_COLORS`, y en `assets/css/styles.css`, bloques `.bulb[data-color="..."]`.
 - **Velocidad del parpadeo:** variables `--dur` y `--delay` que se asignan en `assets/js/main.js` y la animación `twinkle` en `styles.css`.
 - **Tipografías:** en `index.html`, enlace de Google Fonts, y variables `--font-display`, `--font-serif` y `--font-sans` en `styles.css`.
-- **Intensidad del blur:** propiedad `filter` de `.background` en `styles.css`.
+- **Foto central y relleno lateral:** clases `.background-photo` y `.background` en `styles.css`.
+- **Intensidad del blur:** propiedad `filter` de `.background-photo` (foto central) y `.background` (relleno lateral) en `styles.css`.
+- **Fecha del contador:** constante `eventDate` en `assets/js/main.js` y texto `<time>` en `index.html`.
 - **Textos:** directamente en `index.html`.
 
 ---
