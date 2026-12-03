@@ -1,0 +1,17 @@
+# Dependencias
+node_modules/
+
+# Vercel
+.vercel/
+
+# Sistema
+.DS_Store
+Thumbs.db
+
+# Entorno
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log

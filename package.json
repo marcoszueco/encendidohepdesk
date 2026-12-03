@@ -1,0 +1,10 @@
+{
+  "name": "encendido-luces-helpdesk",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Página web del encendido de luces de Navidad de Helpdesk · esPublico",
+  "scripts": {
+    "dev": "npx --yes serve . -l 3000",
+    "start": "npx --yes serve . -l 3000"
+  }
+}
